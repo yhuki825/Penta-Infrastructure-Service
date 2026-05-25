@@ -1,0 +1,1196 @@
+<!DOCTYPE html>
+<html lang="ja" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pentaインフラサービス | ITインフラ・情報システム支援（東京都調布市）</title>
+  <meta name="description" content="東京都調布市発。サーバー構築からPCトラブル対応まで、IT専任者がいない中小企業・個人事業主の右腕として安定した情報システム環境をトータルプロデュースします。">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: {
+              950: '#020617',
+              900: '#0a0f1e',
+              800: '#0f1a2e',
+              700: '#162040',
+              600: '#1e2d52',
+            },
+            cyan: {
+              400: '#22d3ee',
+              500: '#06b6d4',
+              600: '#0891b2',
+            },
+            emerald: {
+              400: '#34d399',
+              500: '#10b981',
+              600: '#059669',
+            },
+            slate: {
+              50: '#f8fafc',
+              100: '#f1f5f9',
+              200: '#e2e8f0',
+              300: '#cbd5e1',
+              400: '#94a3b8',
+              500: '#64748b',
+              600: '#475569',
+              700: '#334155',
+              800: '#1e293b',
+              900: '#0f172a',
+            }
+          },
+          fontFamily: {
+            sans: ['"Noto Sans JP"', '"Helvetica Neue"', 'Arial', 'sans-serif'],
+            display: ['"Outfit"', '"Helvetica Neue"', 'Arial', 'sans-serif'],
+          },
+          animation: {
+            'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+            'float': 'float 6s ease-in-out infinite',
+            'fade-up': 'fadeUp 0.6s cubic-bezier(0.23, 1, 0.32, 1) both',
+          },
+          keyframes: {
+            float: {
+              '0%, 100%': { transform: 'translateY(0px)' },
+              '50%': { transform: 'translateY(-8px)' },
+            },
+            fadeUp: {
+              '0%': { opacity: '0', transform: 'translateY(24px)' },
+              '100%': { opacity: '1', transform: 'translateY(0)' },
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700;900&family=Outfit:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    /* =============================================
+       DESIGN PHILOSOPHY: Precision Dark Tech
+       - Deep navy base with cyan/emerald accents
+       - Outfit (display) + Noto Sans JP (body)
+       - Dot-grid & line textures for depth
+       - GPU-only animations (transform/opacity)
+    ============================================= */
+
+    :root {
+      --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+      --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background-color: #f8fafc;
+      color: #1e293b;
+      font-family: 'Noto Sans JP', 'Helvetica Neue', Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    /* --- Dot grid texture --- */
+    .dot-grid {
+      background-image: radial-gradient(circle, rgba(255,255,255,0.08) 1px, transparent 1px);
+      background-size: 28px 28px;
+    }
+
+    .dot-grid-light {
+      background-image: radial-gradient(circle, rgba(14,165,233,0.12) 1px, transparent 1px);
+      background-size: 28px 28px;
+    }
+
+    /* --- Gradient text utility --- */
+    .text-gradient {
+      background: linear-gradient(135deg, #22d3ee 0%, #34d399 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .text-gradient-blue {
+      background: linear-gradient(135deg, #60a5fa 0%, #22d3ee 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* --- Glow effects --- */
+    .glow-cyan {
+      box-shadow: 0 0 40px rgba(6, 182, 212, 0.25), 0 0 80px rgba(6, 182, 212, 0.1);
+    }
+
+    .glow-emerald {
+      box-shadow: 0 0 40px rgba(16, 185, 129, 0.2), 0 0 80px rgba(16, 185, 129, 0.08);
+    }
+
+    /* --- Scroll-reveal animation --- */
+    .reveal {
+      opacity: 0;
+      transform: translateY(32px);
+      transition: opacity 0.7s var(--ease-out), transform 0.7s var(--ease-out);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+    .reveal-delay-4 { transition-delay: 0.4s; }
+    .reveal-delay-5 { transition-delay: 0.5s; }
+
+    /* --- Header scroll state --- */
+    header.scrolled {
+      background-color: rgba(2, 6, 23, 0.97);
+      box-shadow: 0 1px 0 rgba(255,255,255,0.05), 0 4px 24px rgba(0,0,0,0.4);
+    }
+
+    /* --- Nav link hover line --- */
+    .nav-link {
+      position: relative;
+      padding-bottom: 2px;
+    }
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      width: 0;
+      height: 1.5px;
+      background: linear-gradient(90deg, #22d3ee, #34d399);
+      transition: width 0.3s var(--ease-out);
+    }
+    .nav-link:hover::after { width: 100%; }
+
+    /* --- Service card hover --- */
+    .service-card {
+      transition: transform 0.25s var(--ease-out), border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+    .service-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 20px 60px rgba(0,0,0,0.4), 0 0 0 1px rgba(34, 211, 238, 0.2);
+    }
+
+    /* --- Strength card --- */
+    .strength-card {
+      transition: transform 0.25s var(--ease-out), box-shadow 0.25s ease;
+    }
+    .strength-card:hover {
+      transform: translateX(4px);
+      box-shadow: 0 12px 40px rgba(0,0,0,0.1);
+    }
+
+    /* --- FAQ accordion --- */
+    .faq-content {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s var(--ease-out), padding 0.3s ease;
+    }
+    .faq-content.open {
+      max-height: 400px;
+    }
+
+    /* --- Button press effect --- */
+    .btn-primary {
+      transition: opacity 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .btn-primary:hover {
+      opacity: 0.92;
+      box-shadow: 0 8px 32px rgba(6, 182, 212, 0.35);
+    }
+    .btn-primary:active {
+      transform: scale(0.97);
+    }
+
+    .btn-ghost {
+      transition: background-color 0.2s ease, transform 0.15s ease;
+    }
+    .btn-ghost:hover {
+      background-color: rgba(255,255,255,0.08);
+    }
+    .btn-ghost:active {
+      transform: scale(0.97);
+    }
+
+    /* --- Terminal cursor blink --- */
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0; }
+    }
+    .cursor-blink {
+      animation: blink 1.1s step-end infinite;
+    }
+
+    /* --- Floating orbs --- */
+    @keyframes orb-drift {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      33% { transform: translate(20px, -15px) scale(1.05); }
+      66% { transform: translate(-10px, 10px) scale(0.97); }
+    }
+    .orb-drift { animation: orb-drift 12s ease-in-out infinite; }
+    .orb-drift-reverse { animation: orb-drift 16s ease-in-out infinite reverse; }
+
+    /* --- Section wave divider --- */
+    .wave-top {
+      margin-top: -2px;
+    }
+
+    /* --- Stat counter card --- */
+    .stat-card {
+      background: linear-gradient(135deg, rgba(255,255,255,0.04) 0%, rgba(255,255,255,0.01) 100%);
+      border: 1px solid rgba(255,255,255,0.08);
+      backdrop-filter: blur(8px);
+    }
+
+    /* --- Contact card hover --- */
+    .contact-card {
+      transition: transform 0.25s var(--ease-out), border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+    .contact-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(34, 211, 238, 0.3);
+      box-shadow: 0 20px 60px rgba(0,0,0,0.5), 0 0 0 1px rgba(34, 211, 238, 0.15);
+    }
+
+    /* --- Overview table row --- */
+    .overview-row:hover {
+      background-color: rgba(14, 165, 233, 0.04);
+    }
+
+    /* --- Mobile menu transition --- */
+    #mobile-menu {
+      transition: max-height 0.35s var(--ease-out), opacity 0.3s ease;
+      max-height: 0;
+      overflow: hidden;
+      opacity: 0;
+    }
+    #mobile-menu.open {
+      max-height: 480px;
+      opacity: 1;
+    }
+
+    /* --- Scrollbar styling --- */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: #0a0f1e; }
+    ::-webkit-scrollbar-thumb { background: rgba(34, 211, 238, 0.3); border-radius: 3px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(34, 211, 238, 0.5); }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal, .service-card, .strength-card, .contact-card, .btn-primary, .btn-ghost {
+        transition: none !important;
+        animation: none !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ============================================================
+       HEADER
+  ============================================================ -->
+  <header id="site-header" class="fixed top-0 left-0 w-full z-50 transition-all duration-300" style="background-color: rgba(2, 6, 23, 0.85); backdrop-filter: blur(16px); border-bottom: 1px solid rgba(255,255,255,0.06);">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-[72px] flex items-center justify-between">
+
+      <!-- Logo -->
+      <a href="#" class="flex items-center gap-3 group" aria-label="Pentaインフラサービス トップへ">
+        <div class="relative w-9 h-9 flex items-center justify-center rounded-xl overflow-hidden" style="background: linear-gradient(135deg, #06b6d4 0%, #10b981 100%);">
+          <svg class="w-5 h-5 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 2L2 9.5l3.5 11.5h13L22 9.5z"/>
+          </svg>
+        </div>
+        <div class="flex flex-col leading-none">
+          <span class="text-white font-display font-black text-[18px] tracking-wide">Penta</span>
+          <span class="text-slate-400 text-[10px] font-medium tracking-[0.15em] mt-0.5">インフラサービス</span>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav class="hidden md:flex items-center gap-8" aria-label="メインナビゲーション">
+        <a href="#about" class="nav-link text-slate-300 hover:text-white text-sm font-medium transition-colors">Pentaについて</a>
+        <a href="#services" class="nav-link text-slate-300 hover:text-white text-sm font-medium transition-colors">サービス内容</a>
+        <a href="#strengths" class="nav-link text-slate-300 hover:text-white text-sm font-medium transition-colors">5つの強み</a>
+        <a href="#overview" class="nav-link text-slate-300 hover:text-white text-sm font-medium transition-colors">事業概要</a>
+        <a href="#contact" class="btn-primary inline-flex items-center gap-2 text-sm font-bold px-5 py-2.5 rounded-lg text-navy-950" style="background: linear-gradient(135deg, #06b6d4 0%, #10b981 100%);">
+          <i data-lucide="phone-call" class="w-4 h-4" aria-hidden="true"></i>
+          <span>ご相談はこちら</span>
+        </a>
+      </nav>
+
+      <!-- Mobile Menu Button -->
+      <button id="mobile-menu-btn" class="md:hidden text-white p-2 rounded-lg hover:bg-white/10 transition-colors focus:outline-none focus:ring-2 focus:ring-cyan-500/50" aria-label="メニューを開く" aria-expanded="false" aria-controls="mobile-menu">
+        <i data-lucide="menu" class="w-5 h-5" id="menu-icon-open" aria-hidden="true"></i>
+        <i data-lucide="x" class="w-5 h-5 hidden" id="menu-icon-close" aria-hidden="true"></i>
+      </button>
+    </div>
+
+    <!-- Mobile Navigation Panel -->
+    <div id="mobile-menu" role="navigation" aria-label="モバイルナビゲーション" style="border-top: 1px solid rgba(255,255,255,0.06);">
+      <div class="px-4 py-6 space-y-1" style="background-color: rgba(2, 6, 23, 0.98);">
+        <a href="#about" class="mobile-nav-link flex items-center gap-3 text-slate-300 hover:text-white text-base font-medium py-3 px-3 rounded-lg hover:bg-white/5 transition-colors">Pentaについて</a>
+        <a href="#services" class="mobile-nav-link flex items-center gap-3 text-slate-300 hover:text-white text-base font-medium py-3 px-3 rounded-lg hover:bg-white/5 transition-colors">サービス内容</a>
+        <a href="#strengths" class="mobile-nav-link flex items-center gap-3 text-slate-300 hover:text-white text-base font-medium py-3 px-3 rounded-lg hover:bg-white/5 transition-colors">5つの強み</a>
+        <a href="#overview" class="mobile-nav-link flex items-center gap-3 text-slate-300 hover:text-white text-base font-medium py-3 px-3 rounded-lg hover:bg-white/5 transition-colors">事業概要</a>
+        <div class="pt-3">
+          <a href="#contact" class="mobile-nav-link btn-primary flex items-center justify-center gap-2 font-bold py-3.5 rounded-xl w-full text-navy-950" style="background: linear-gradient(135deg, #06b6d4 0%, #10b981 100%); color: #020617;">
+            <i data-lucide="phone-call" class="w-5 h-5" aria-hidden="true"></i>
+            <span>お電話・メールで相談する</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+
+  <!-- ============================================================
+       HERO SECTION
+  ============================================================ -->
+  <section class="relative min-h-screen flex items-center pt-[72px] overflow-hidden" style="background-color: #020617;">
+
+    <!-- Dot grid texture -->
+    <div class="absolute inset-0 dot-grid opacity-100" aria-hidden="true"></div>
+
+    <!-- Gradient mesh background -->
+    <div class="absolute inset-0 pointer-events-none" aria-hidden="true">
+      <div class="orb-drift absolute top-1/4 left-[5%] w-[480px] h-[480px] rounded-full opacity-20" style="background: radial-gradient(circle, rgba(6,182,212,0.6) 0%, transparent 70%); filter: blur(60px);"></div>
+      <div class="orb-drift-reverse absolute bottom-1/4 right-[5%] w-[560px] h-[560px] rounded-full opacity-15" style="background: radial-gradient(circle, rgba(16,185,129,0.5) 0%, transparent 70%); filter: blur(80px);"></div>
+      <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[400px] opacity-10" style="background: radial-gradient(ellipse, rgba(96,165,250,0.4) 0%, transparent 70%); filter: blur(60px);"></div>
+    </div>
+
+    <!-- Vertical grid lines -->
+    <div class="absolute inset-0 pointer-events-none opacity-[0.04]" aria-hidden="true">
+      <div class="absolute left-1/4 top-0 bottom-0 w-px bg-white"></div>
+      <div class="absolute left-1/2 top-0 bottom-0 w-px bg-white"></div>
+      <div class="absolute left-3/4 top-0 bottom-0 w-px bg-white"></div>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 py-20 md:py-28 w-full">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+
+        <!-- Text Column -->
+        <div class="lg:col-span-6 xl:col-span-7 space-y-7 text-center lg:text-left">
+
+          <!-- Badge -->
+          <div class="reveal inline-flex items-center gap-2.5 px-4 py-2 rounded-full text-xs sm:text-sm font-medium text-slate-300" style="background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1);">
+            <span class="flex h-2 w-2 rounded-full bg-emerald-400" style="box-shadow: 0 0 6px rgba(52,211,153,0.8); animation: pulse 2s cubic-bezier(0.4,0,0.6,1) infinite;"></span>
+            <span>東京・調布から全国のIT・情報システムを支援</span>
+          </div>
+
+          <!-- Headline -->
+          <div class="reveal reveal-delay-1 space-y-3">
+            <h1 class="font-display font-black text-white leading-[1.1] tracking-tight">
+              <span class="block text-4xl sm:text-5xl md:text-6xl lg:text-5xl xl:text-6xl">つなぐ、守る、加速する</span>
+              <span class="block text-4xl sm:text-5xl md:text-6xl lg:text-5xl xl:text-6xl text-gradient mt-1">攻めのITインフラ支援</span>
+            </h1>
+          </div>
+
+          <!-- Description -->
+          <p class="reveal reveal-delay-2 text-slate-300 text-base sm:text-lg leading-relaxed font-light max-w-2xl mx-auto lg:mx-0">
+            サーバー構築から日々のPCトラブル対応まで。「Pentaインフラサービス」は、IT専任者がいない中小企業や個人事業主様の右腕となり、安定して成長できる情報システム環境をトータルプロデュースします。
+          </p>
+
+          <!-- CTA Buttons -->
+          <div class="reveal reveal-delay-3 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+            <a href="#contact" class="btn-primary w-full sm:w-auto inline-flex items-center justify-center gap-3 font-display font-bold px-8 py-4 rounded-xl text-base text-navy-950" style="background: linear-gradient(135deg, #06b6d4 0%, #10b981 100%); color: #020617; box-shadow: 0 4px 24px rgba(6,182,212,0.3);">
+              <span>まずは無料で相談してみる</span>
+              <i data-lucide="arrow-right" class="w-5 h-5" aria-hidden="true"></i>
+            </a>
+            <a href="#services" class="btn-ghost w-full sm:w-auto inline-flex items-center justify-center gap-2 font-medium px-8 py-4 rounded-xl text-base text-white" style="border: 1px solid rgba(255,255,255,0.15);">
+              <span>サービス案内を見る</span>
+              <i data-lucide="chevron-down" class="w-4 h-4" aria-hidden="true"></i>
+            </a>
+          </div>
+
+          <!-- Trust indicators -->
+          <div class="reveal reveal-delay-4 flex flex-wrap items-center justify-center lg:justify-start gap-6 pt-2">
+            <div class="flex items-center gap-2 text-slate-400 text-xs sm:text-sm">
+              <i data-lucide="shield-check" class="w-4 h-4 text-emerald-400" aria-hidden="true"></i>
+              <span>初回相談無料</span>
+            </div>
+            <div class="flex items-center gap-2 text-slate-400 text-xs sm:text-sm">
+              <i data-lucide="clock" class="w-4 h-4 text-cyan-400" aria-hidden="true"></i>
+              <span>土日祝も対応</span>
+            </div>
+            <div class="flex items-center gap-2 text-slate-400 text-xs sm:text-sm">
+              <i data-lucide="map-pin" class="w-4 h-4 text-cyan-400" aria-hidden="true"></i>
+              <span>東京都調布市拠点</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Visual Column -->
+        <div class="lg:col-span-6 xl:col-span-5 reveal reveal-delay-2">
+          <div class="relative mx-auto max-w-[460px] lg:max-w-none">
+
+            <!-- Glow ring -->
+            <div class="absolute -inset-3 rounded-2xl opacity-30 blur-xl" style="background: linear-gradient(135deg, rgba(6,182,212,0.5) 0%, rgba(16,185,129,0.4) 100%);" aria-hidden="true"></div>
+
+            <!-- Terminal card -->
+            <div class="relative rounded-2xl overflow-hidden" style="background: #0a0f1e; border: 1px solid rgba(255,255,255,0.1); box-shadow: 0 32px 80px rgba(0,0,0,0.6);">
+
+              <!-- Terminal title bar -->
+              <div class="flex items-center gap-2 px-4 py-3" style="background: rgba(255,255,255,0.04); border-bottom: 1px solid rgba(255,255,255,0.07);">
+                <div class="w-3 h-3 rounded-full bg-red-500/70"></div>
+                <div class="w-3 h-3 rounded-full bg-yellow-500/70"></div>
+                <div class="w-3 h-3 rounded-full bg-green-500/70"></div>
+                <span class="text-xs text-slate-500 font-display ml-3">penta-infra-status.sh</span>
+              </div>
+
+              <!-- Hero image -->
+              <div class="relative h-[260px] sm:h-[320px] bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=800&q=80');">
+                <div class="absolute inset-0" style="background: linear-gradient(to top, rgba(10,15,30,0.95) 0%, rgba(10,15,30,0.3) 60%, transparent 100%);" aria-hidden="true"></div>
+
+                <!-- Status badge -->
+                <div class="absolute top-4 right-4">
+                  <div class="flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-display font-semibold text-emerald-400" style="background: rgba(16,185,129,0.15); border: 1px solid rgba(16,185,129,0.3);">
+                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-400" style="box-shadow: 0 0 4px rgba(52,211,153,0.8);"></span>
+                    SYS_STATUS: ACTIVE
+                  </div>
+                </div>
+
+                <!-- Bottom text overlay -->
+                <div class="absolute bottom-0 left-0 right-0 p-6">
+                  <h3 class="text-white font-display font-bold text-lg leading-snug mb-1">セキュリティと安定性を、すべての現場へ</h3>
+                  <p class="text-slate-400 text-xs leading-relaxed">24時間365日の安定稼働を目標とするインフラ構築を支援します。</p>
+                </div>
+              </div>
+
+              <!-- Terminal stats row -->
+              <div class="grid grid-cols-3 divide-x" style="divide-color: rgba(255,255,255,0.06); border-top: 1px solid rgba(255,255,255,0.06);">
+                <div class="px-4 py-4 text-center">
+                  <p class="text-xs text-slate-500 mb-1">UPTIME</p>
+                  <p class="text-sm font-display font-bold text-cyan-400">99.9%</p>
+                </div>
+                <div class="px-4 py-4 text-center">
+                  <p class="text-xs text-slate-500 mb-1">RESPONSE</p>
+                  <p class="text-sm font-display font-bold text-emerald-400">即日対応</p>
+                </div>
+                <div class="px-4 py-4 text-center">
+                  <p class="text-xs text-slate-500 mb-1">COVERAGE</p>
+                  <p class="text-sm font-display font-bold text-cyan-400">全国対応</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Floating badge -->
+            <div class="absolute -top-4 -left-4 hidden sm:flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl shadow-xl" style="background: #0f1a2e; border: 1px solid rgba(34,211,238,0.25);" aria-hidden="true">
+              <div class="p-1.5 rounded-lg" style="background: rgba(34,211,238,0.1);">
+                <i data-lucide="shield" class="w-4 h-4 text-cyan-400"></i>
+              </div>
+              <div>
+                <p class="text-[10px] text-slate-400 leading-none mb-0.5">セキュリティ保護</p>
+                <p class="text-xs font-bold text-white leading-none">エンタープライズ基準</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Wave divider -->
+    <div class="absolute bottom-0 left-0 right-0 wave-top" aria-hidden="true">
+      <svg viewBox="0 0 1440 60" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" style="display:block; width:100%; height:60px;">
+        <path d="M0,40 C360,0 1080,80 1440,20 L1440,60 L0,60 Z" fill="#ffffff"/>
+      </svg>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       ABOUT SECTION
+  ============================================================ -->
+  <section id="about" class="py-20 md:py-28 bg-white relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <!-- Section header -->
+      <div class="max-w-2xl mx-auto text-center mb-16 reveal">
+        <span class="inline-block font-display font-bold text-xs tracking-[0.2em] uppercase text-cyan-600 mb-3">About Us</span>
+        <h2 class="text-3xl sm:text-4xl font-display font-black text-slate-900 tracking-tight">Pentaインフラサービスについて</h2>
+        <div class="w-10 h-1 mx-auto mt-5 rounded-full" style="background: linear-gradient(90deg, #06b6d4, #10b981);" aria-hidden="true"></div>
+      </div>
+
+      <!-- Philosophy grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start mb-20">
+
+        <!-- Left: Text -->
+        <div class="space-y-6 reveal lg:col-span-7">
+          <h3 class="text-2xl md:text-3xl font-display font-black text-slate-900 leading-snug">
+            ITインフラが止まらない。<br>それだけで、事業はもっと強く、俊敏になれる。
+          </h3>
+          <p class="text-slate-600 leading-relaxed text-base">
+            現代のビジネスにおいて、ネットワークやサーバー、そしてPCなどの「ITインフラ」は、まさに会社の電気や水道のような生命線です。しかし、多くの中小企業や個人事業主の現場では、「専任のIT担当者がいない」「セキュリティ対策が不安」「トラブル時に誰を頼ればいいか分からない」といった課題を抱えています。
+          </p>
+          <p class="text-slate-600 leading-relaxed text-base">
+            Pentaインフラサービスは、ITインフラを中心とした情報システム支援に特化。大掛かりなシステム導入だけが解決策ではありません。お客様の身の丈に合わせた最適なIT環境を、フットワーク軽く設計・構築・サポートします。
+          </p>
+        </div>
+
+        <!-- Right: Representative message card -->
+        <div class="reveal reveal-delay-2 lg:col-span-5">
+          <div class="relative rounded-2xl p-8 md:p-10 overflow-hidden" style="background: linear-gradient(135deg, #f0f9ff 0%, #ecfdf5 100%); border: 1px solid rgba(6,182,212,0.15);">
+
+            <!-- Decorative quote mark -->
+            <div class="absolute top-4 right-6 font-display font-black text-[120px] leading-none select-none pointer-events-none" style="color: rgba(6,182,212,0.08);" aria-hidden="true">"</div>
+
+            <span class="inline-block font-display font-bold text-xs tracking-[0.2em] uppercase text-cyan-600 mb-4">Representative Message</span>
+            <h4 class="text-xl font-display font-black text-slate-900 mb-6">代表メッセージ</h4>
+
+            <blockquote class="text-slate-700 leading-relaxed text-base mb-8 relative z-10">
+              「私たちのミッションは、単なる『技術の提供』ではなく、事業者様が『本業に100%集中できる環境』を創り出すことです。お困りごとの大小に関わらず、誠実に、迅速に駆けつけ、伴走することをお約束します。」
+            </blockquote>
+
+            <div class="flex items-center justify-between pt-6" style="border-top: 1px solid rgba(6,182,212,0.15);">
+              <div>
+                <p class="text-xs text-slate-400 mb-1">Pentaインフラサービス 代表</p>
+                <p class="text-xl font-display font-black text-slate-900">宮入 寛</p>
+              </div>
+              <div class="w-12 h-12 rounded-full flex items-center justify-center" style="background: linear-gradient(135deg, rgba(6,182,212,0.15) 0%, rgba(16,185,129,0.15) 100%); border: 1px solid rgba(6,182,212,0.2);">
+                <i data-lucide="check-circle-2" class="w-6 h-6 text-cyan-600" aria-hidden="true"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Stats cards -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+
+        <div class="reveal rounded-2xl p-7 text-white relative overflow-hidden" style="background: #0a0f1e; border: 1px solid rgba(255,255,255,0.08);">
+          <div class="absolute -right-4 -bottom-4 opacity-10" aria-hidden="true">
+            <i data-lucide="cpu" class="w-24 h-24 text-cyan-400"></i>
+          </div>
+          <div class="relative z-10 space-y-3">
+            <i data-lucide="cpu" class="w-8 h-8 text-cyan-400" aria-hidden="true"></i>
+            <h4 class="text-lg font-display font-bold">ITを「最大の武器」に</h4>
+            <p class="text-sm text-slate-400 leading-relaxed">最新テクノロジーを導入するだけでなく、貴社のビジネスモデルにフィットする形で応用させます。</p>
+          </div>
+        </div>
+
+        <div class="reveal reveal-delay-2 rounded-2xl p-7 text-white relative overflow-hidden" style="background: #0a0f1e; border: 1px solid rgba(255,255,255,0.08);">
+          <div class="absolute -right-4 -bottom-4 opacity-10" aria-hidden="true">
+            <i data-lucide="shield-check" class="w-24 h-24 text-emerald-400"></i>
+          </div>
+          <div class="relative z-10 space-y-3">
+            <i data-lucide="shield-check" class="w-8 h-8 text-emerald-400" aria-hidden="true"></i>
+            <h4 class="text-lg font-display font-bold">強固なセキュリティ</h4>
+            <p class="text-sm text-slate-400 leading-relaxed">大企業レベルの堅牢な情報セキュリティ対策を、現実的な予算内で構築します。</p>
+          </div>
+        </div>
+
+        <div class="reveal reveal-delay-3 rounded-2xl p-7 text-white relative overflow-hidden" style="background: #0a0f1e; border: 1px solid rgba(255,255,255,0.08);">
+          <div class="absolute -right-4 -bottom-4 opacity-10" aria-hidden="true">
+            <i data-lucide="users" class="w-24 h-24 text-cyan-400"></i>
+          </div>
+          <div class="relative z-10 space-y-3">
+            <i data-lucide="users" class="w-8 h-8 text-cyan-400" aria-hidden="true"></i>
+            <h4 class="text-lg font-display font-bold">安心の専属パートナー</h4>
+            <p class="text-sm text-slate-400 leading-relaxed">「システム会社は敷居が高い」というイメージを覆す、丁寧で分かりやすい対話を徹底します。</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       SERVICES SECTION
+  ============================================================ -->
+  <section id="services" class="py-20 md:py-28 relative overflow-hidden" style="background: #020617;">
+
+    <!-- Hexagon pattern -->
+    <div class="absolute inset-0 opacity-[0.04]" aria-hidden="true">
+      <svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <pattern id="hexagons" width="60" height="52" patternUnits="userSpaceOnUse">
+            <path d="M30 0 L60 17.3 L60 52 L30 69.3 L0 52 L0 17.3 Z" fill="none" stroke="white" stroke-width="0.8"/>
+          </pattern>
+        </defs>
+        <rect width="100%" height="100%" fill="url(#hexagons)"/>
+      </svg>
+    </div>
+
+    <!-- Glow -->
+    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[400px] opacity-10 pointer-events-none" style="background: radial-gradient(ellipse, rgba(6,182,212,0.5) 0%, transparent 70%); filter: blur(60px);" aria-hidden="true"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+
+      <!-- Section header -->
+      <div class="max-w-2xl mx-auto text-center mb-16 md:mb-20 reveal">
+        <span class="inline-block font-display font-bold text-xs tracking-[0.2em] uppercase text-cyan-400 mb-3">Services</span>
+        <h2 class="text-3xl sm:text-4xl font-display font-black text-white tracking-tight">Pentaが提供する5つのサービス</h2>
+        <p class="mt-4 text-slate-400 text-sm sm:text-base max-w-xl mx-auto leading-relaxed">
+          ITインフラの設計から導入、運用後のトラブル対応まで、お客様のフェーズに応じた幅広いサポート領域をご用意。
+        </p>
+        <div class="w-10 h-1 mx-auto mt-5 rounded-full" style="background: linear-gradient(90deg, #06b6d4, #10b981);" aria-hidden="true"></div>
+      </div>
+
+      <!-- Services grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+        <!-- Service 1 -->
+        <div class="service-card reveal rounded-2xl p-8 flex flex-col justify-between cursor-default" style="background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08);">
+          <div class="space-y-5">
+            <div class="w-13 h-13 w-[52px] h-[52px] rounded-xl flex items-center justify-center" style="background: rgba(34,211,238,0.1);">
+              <i data-lucide="network" class="w-7 h-7 text-cyan-400" aria-hidden="true"></i>
+            </div>
+            <div class="space-y-2">
+              <span class="text-[11px] font-display font-bold tracking-[0.2em] uppercase text-cyan-400">SERVICE 01</span>
+              <h3 class="text-xl font-display font-bold text-white">ネットワーク・サーバー構築</h3>
+              <p class="text-slate-400 text-sm leading-relaxed">
+                社内LAN/Wi-Fiの最適化、安全なVPN環境構築、NAS等のデータ保存サーバーの設定を対応。通信の遅延や頻繁な接続切れを根本から解決します。
+              </p>
+            </div>
+          </div>
+          <div class="mt-6 pt-5 flex items-center justify-between text-xs text-cyan-400" style="border-top: 1px solid rgba(255,255,255,0.07);">
+            <a href="#contact" class="hover:text-cyan-300 transition-colors">詳しく相談する</a>
+            <i data-lucide="arrow-up-right" class="w-4 h-4" aria-hidden="true"></i>
+          </div>
+        </div>
+
+        <!-- Service 2 -->
+        <div class="service-card reveal reveal-delay-1 rounded-2xl p-8 flex flex-col justify-between cursor-default" style="background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08);">
+          <div class="space-y-5">
+            <div class="w-[52px] h-[52px] rounded-xl flex items-center justify-center" style="background: rgba(52,211,153,0.1);">
+              <i data-lucide="shield-alert" class="w-7 h-7 text-emerald-400" aria-hidden="true"></i>
+            </div>
+            <div class="space-y-2">
+              <span class="text-[11px] font-display font-bold tracking-[0.2em] uppercase text-emerald-400">SERVICE 02</span>
+              <h3 class="text-xl font-display font-bold text-white">情報セキュリティ強化</h3>
+              <p class="text-slate-400 text-sm leading-relaxed">
+                ウイルス対策、標的型メール攻撃への備え、UTM（統合脅威管理）の導入、社内セキュリティガイドラインの作成を支援。企業の機密データと顧客信頼を守り抜きます。
+              </p>
+            </div>
+          </div>
+          <div class="mt-6 pt-5 flex items-center justify-between text-xs text-emerald-400" style="border-top: 1px solid rgba(255,255,255,0.07);">
+            <a href="#contact" class="hover:text-emerald-300 transition-colors">詳しく相談する</a>
+            <i data-lucide="arrow-up-right" class="w-4 h-4" aria-hidden="true"></i>
+          </div>
+        </div>
+
+        <!-- Service 3 -->
+        <div class="service-card reveal reveal-delay-2 rounded-2xl p-8 flex flex-col justify-between cursor-default" style="background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08);">
+          <div class="space-y-5">
+            <div class="w-[52px] h-[52px] rounded-xl flex items-center justify-center" style="background: rgba(34,211,238,0.1);">
+              <i data-lucide="cloud-lightning" class="w-7 h-7 text-cyan-400" aria-hidden="true"></i>
+            </div>
+            <div class="space-y-2">
+              <span class="text-[11px] font-display font-bold tracking-[0.2em] uppercase text-cyan-400">SERVICE 03</span>
+              <h3 class="text-xl font-display font-bold text-white">クラウド・SaaS導入支援</h3>
+              <p class="text-slate-400 text-sm leading-relaxed">
+                Microsoft 365やGoogle Workspaceの導入から設定、移行まで一括支援。クラウド移行による業務の場所を問わないリモートワーク体制を実現。
+              </p>
+            </div>
+          </div>
+          <div class="mt-6 pt-5 flex items-center justify-between text-xs text-cyan-400" style="border-top: 1px solid rgba(255,255,255,0.07);">
+            <a href="#contact" class="hover:text-cyan-300 transition-colors">詳しく相談する</a>
+            <i data-lucide="arrow-up-right" class="w-4 h-4" aria-hidden="true"></i>
+          </div>
+        </div>
+
+        <!-- Service 4 -->
+        <div class="service-card reveal reveal-delay-1 rounded-2xl p-8 flex flex-col justify-between cursor-default" style="background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08);">
+          <div class="space-y-5">
+            <div class="w-[52px] h-[52px] rounded-xl flex items-center justify-center" style="background: rgba(52,211,153,0.1);">
+              <i data-lucide="headset" class="w-7 h-7 text-emerald-400" aria-hidden="true"></i>
+            </div>
+            <div class="space-y-2">
+              <span class="text-[11px] font-display font-bold tracking-[0.2em] uppercase text-emerald-400">SERVICE 04</span>
+              <h3 class="text-xl font-display font-bold text-white">情シスアウトソーシング</h3>
+              <p class="text-slate-400 text-sm leading-relaxed">
+                「PCが起動しない」「インターネットにつながらない」といった日々の突発的なヘルプデスク業務から、PCなどのIT資産台帳管理まで社外情シス部門として丸ごと代行します。
+              </p>
+            </div>
+          </div>
+          <div class="mt-6 pt-5 flex items-center justify-between text-xs text-emerald-400" style="border-top: 1px solid rgba(255,255,255,0.07);">
+            <a href="#contact" class="hover:text-emerald-300 transition-colors">詳しく相談する</a>
+            <i data-lucide="arrow-up-right" class="w-4 h-4" aria-hidden="true"></i>
+          </div>
+        </div>
+
+        <!-- Service 5 -->
+        <div class="service-card reveal reveal-delay-2 rounded-2xl p-8 flex flex-col justify-between cursor-default md:col-span-2 lg:col-span-1" style="background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08);">
+          <div class="space-y-5">
+            <div class="w-[52px] h-[52px] rounded-xl flex items-center justify-center" style="background: rgba(34,211,238,0.1);">
+              <i data-lucide="lightbulb" class="w-7 h-7 text-cyan-400" aria-hidden="true"></i>
+            </div>
+            <div class="space-y-2">
+              <span class="text-[11px] font-display font-bold tracking-[0.2em] uppercase text-cyan-400">SERVICE 05</span>
+              <h3 class="text-xl font-display font-bold text-white">IT顧問・コンサルティング</h3>
+              <p class="text-slate-400 text-sm leading-relaxed">
+                御社の経営課題に合わせて「どのIT製品を導入すれば効果的か」「無駄なシステムコストはないか」を、専門家の客観的な視点からアドバイスするセカンドオピニオン。
+              </p>
+            </div>
+          </div>
+          <div class="mt-6 pt-5 flex items-center justify-between text-xs text-cyan-400" style="border-top: 1px solid rgba(255,255,255,0.07);">
+            <a href="#contact" class="hover:text-cyan-300 transition-colors">詳しく相談する</a>
+            <i data-lucide="arrow-up-right" class="w-4 h-4" aria-hidden="true"></i>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Wave divider -->
+    <div class="absolute bottom-0 left-0 right-0" aria-hidden="true">
+      <svg viewBox="0 0 1440 60" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" style="display:block; width:100%; height:60px;">
+        <path d="M0,20 C480,80 960,0 1440,40 L1440,60 L0,60 Z" fill="#f0f9ff"/>
+      </svg>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       5 STRENGTHS SECTION
+  ============================================================ -->
+  <section id="strengths" class="py-20 md:py-28 relative" style="background: #f0f9ff;">
+    <div class="dot-grid-light absolute inset-0 opacity-60" aria-hidden="true"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+
+      <!-- Section header -->
+      <div class="max-w-2xl mx-auto text-center mb-16 md:mb-20 reveal">
+        <span class="inline-block font-display font-bold text-xs tracking-[0.2em] uppercase text-cyan-600 mb-3">Our Strengths</span>
+        <h2 class="text-3xl sm:text-4xl font-display font-black text-slate-900 tracking-tight">選ばれる5つの理由</h2>
+        <p class="mt-4 text-slate-600 text-sm sm:text-base">
+          Penta（ペンタ = 五角形）の名に込めた、揺るぎない5つの強みで、あなたの事業を強力にバックアップ。
+        </p>
+        <div class="w-10 h-1 mx-auto mt-5 rounded-full" style="background: linear-gradient(90deg, #06b6d4, #10b981);" aria-hidden="true"></div>
+      </div>
+
+      <!-- Strengths list -->
+      <div class="space-y-5 max-w-4xl mx-auto">
+
+        <!-- Strength 1 -->
+        <div class="strength-card reveal bg-white rounded-2xl p-6 sm:p-8 flex flex-col md:flex-row gap-6 items-start md:items-center" style="border: 1px solid rgba(6,182,212,0.12); box-shadow: 0 4px 20px rgba(0,0,0,0.05);">
+          <div class="flex-shrink-0 w-16 h-16 rounded-2xl flex items-center justify-center font-display font-black text-2xl text-white" style="background: linear-gradient(135deg, #0891b2 0%, #06b6d4 100%);">01</div>
+          <div class="flex-grow space-y-2">
+            <h3 class="text-lg sm:text-xl font-display font-bold text-slate-900">実務経験に裏打ちされた「高い技術力」</h3>
+            <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+              複雑な社内インフラ環境を迅速に整理・解析し、障害に強くスケールしやすい環境を設計します。大手から個人店まで多数の構築運用に携わったノウハウが活きています。
+            </p>
+          </div>
+        </div>
+
+        <!-- Strength 2 -->
+        <div class="strength-card reveal reveal-delay-1 bg-white rounded-2xl p-6 sm:p-8 flex flex-col md:flex-row gap-6 items-start md:items-center" style="border: 1px solid rgba(6,182,212,0.12); box-shadow: 0 4px 20px rgba(0,0,0,0.05);">
+          <div class="flex-shrink-0 w-16 h-16 rounded-2xl flex items-center justify-center font-display font-black text-2xl text-white" style="background: linear-gradient(135deg, #0891b2 0%, #06b6d4 100%);">02</div>
+          <div class="flex-grow space-y-2">
+            <h3 class="text-lg sm:text-xl font-display font-bold text-slate-900">お困りごとにすぐ対応する「機動性・レスポンス」</h3>
+            <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+              「ネットが止まって業務ができない」などの非常事態にも、地域に密着した個人事業主ならではのフットワークの軽さで迅速に遠隔・駆けつけサポートを徹底します。
+            </p>
+          </div>
+        </div>
+
+        <!-- Strength 3 -->
+        <div class="strength-card reveal reveal-delay-2 bg-white rounded-2xl p-6 sm:p-8 flex flex-col md:flex-row gap-6 items-start md:items-center" style="border: 1px solid rgba(6,182,212,0.12); box-shadow: 0 4px 20px rgba(0,0,0,0.05);">
+          <div class="flex-shrink-0 w-16 h-16 rounded-2xl flex items-center justify-center font-display font-black text-2xl text-white" style="background: linear-gradient(135deg, #0891b2 0%, #06b6d4 100%);">03</div>
+          <div class="flex-grow space-y-2">
+            <h3 class="text-lg sm:text-xl font-display font-bold text-slate-900">分かりやすさを重視した「親身なコミュニケーション」</h3>
+            <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+              専門用語だらけの説明は一切いたしません。現状の課題、原因、具体的な対策案について、ITに詳しくない方でもご納得いただける丁寧な説明を常に心掛けています。
+            </p>
+          </div>
+        </div>
+
+        <!-- Strength 4 -->
+        <div class="strength-card reveal reveal-delay-3 bg-white rounded-2xl p-6 sm:p-8 flex flex-col md:flex-row gap-6 items-start md:items-center" style="border: 1px solid rgba(6,182,212,0.12); box-shadow: 0 4px 20px rgba(0,0,0,0.05);">
+          <div class="flex-shrink-0 w-16 h-16 rounded-2xl flex items-center justify-center font-display font-black text-2xl text-white" style="background: linear-gradient(135deg, #0891b2 0%, #06b6d4 100%);">04</div>
+          <div class="flex-grow space-y-2">
+            <h3 class="text-lg sm:text-xl font-display font-bold text-slate-900">コストを最適化する「費用対効果の高い提案」</h3>
+            <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+              大企業向けの高価なシステムを無理に売りつけることはありません。お客様の予算と規模に合わせた最適解を提示し、過剰投資・過小投資の両方を防ぎます。
+            </p>
+          </div>
+        </div>
+
+        <!-- Strength 5 -->
+        <div class="strength-card reveal reveal-delay-4 bg-white rounded-2xl p-6 sm:p-8 flex flex-col md:flex-row gap-6 items-start md:items-center" style="border: 1px solid rgba(6,182,212,0.12); box-shadow: 0 4px 20px rgba(0,0,0,0.05);">
+          <div class="flex-shrink-0 w-16 h-16 rounded-2xl flex items-center justify-center font-display font-black text-2xl text-white" style="background: linear-gradient(135deg, #0891b2 0%, #06b6d4 100%);">05</div>
+          <div class="flex-grow space-y-2">
+            <h3 class="text-lg sm:text-xl font-display font-bold text-slate-900">ただ繋ぐだけでなく「セキュリティを組み込む設計」</h3>
+            <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+              ただ接続できるようにするだけでなく、情報システム・インフラに潜在しているセキュリティの「甘さ」や「脆弱性」を見逃さず、恒久的に安全性が保たれる仕組みを組み込みます。
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       FAQ SECTION
+  ============================================================ -->
+  <section class="py-20 md:py-28 bg-white">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <!-- Section header -->
+      <div class="text-center mb-14 reveal">
+        <span class="inline-block font-display font-bold text-xs tracking-[0.2em] uppercase text-cyan-600 mb-3">FAQ</span>
+        <h2 class="text-3xl sm:text-4xl font-display font-black text-slate-900 tracking-tight">よくあるご質問</h2>
+        <div class="w-10 h-1 mx-auto mt-5 rounded-full" style="background: linear-gradient(90deg, #06b6d4, #10b981);" aria-hidden="true"></div>
+      </div>
+
+      <!-- FAQ items -->
+      <div class="space-y-3">
+
+        <!-- FAQ 1 -->
+        <div class="reveal rounded-xl overflow-hidden" style="border: 1px solid #e2e8f0;">
+          <button class="faq-toggle w-full flex justify-between items-center px-6 py-5 text-left hover:bg-slate-50 transition-colors" aria-expanded="false">
+            <span class="font-display font-bold text-slate-900 text-base pr-4">Q. ITの担当者がいなくても本当に大丈夫ですか？</span>
+            <i data-lucide="chevron-down" class="faq-icon w-5 h-5 text-slate-400 flex-shrink-0 transition-transform duration-300" aria-hidden="true"></i>
+          </button>
+          <div class="faq-content px-6 text-slate-600 text-sm sm:text-base leading-relaxed" style="border-top: 1px solid #f1f5f9;">
+            <div class="py-5">
+              はい、全く問題ございません。むしろそうした「社内にIT・システム担当者が不在」の企業・個人事業主様こそ、私たちの最大の顧客対象です。専門用語は一切使わず、お客様目線でお困りごとを解決しますので、まずはお気軽にご連絡ください。
+            </div>
+          </div>
+        </div>
+
+        <!-- FAQ 2 -->
+        <div class="reveal reveal-delay-1 rounded-xl overflow-hidden" style="border: 1px solid #e2e8f0;">
+          <button class="faq-toggle w-full flex justify-between items-center px-6 py-5 text-left hover:bg-slate-50 transition-colors" aria-expanded="false">
+            <span class="font-display font-bold text-slate-900 text-base pr-4">Q. 相談だけでも料金は発生しますか？</span>
+            <i data-lucide="chevron-down" class="faq-icon w-5 h-5 text-slate-400 flex-shrink-0 transition-transform duration-300" aria-hidden="true"></i>
+          </button>
+          <div class="faq-content px-6 text-slate-600 text-sm sm:text-base leading-relaxed" style="border-top: 1px solid #f1f5f9;">
+            <div class="py-5">
+              いいえ。最初のお問い合わせとご相談、そしてお見積りの段階までは一切費用は発生いたしません。ご提案内容にご納得いただいた上で初めて正式なご契約・作業開始となります。
+            </div>
+          </div>
+        </div>
+
+        <!-- FAQ 3 -->
+        <div class="reveal reveal-delay-2 rounded-xl overflow-hidden" style="border: 1px solid #e2e8f0;">
+          <button class="faq-toggle w-full flex justify-between items-center px-6 py-5 text-left hover:bg-slate-50 transition-colors" aria-expanded="false">
+            <span class="font-display font-bold text-slate-900 text-base pr-4">Q. 東京都調布市以外でも対応可能ですか？</span>
+            <i data-lucide="chevron-down" class="faq-icon w-5 h-5 text-slate-400 flex-shrink-0 transition-transform duration-300" aria-hidden="true"></i>
+          </button>
+          <div class="faq-content px-6 text-slate-600 text-sm sm:text-base leading-relaxed" style="border-top: 1px solid #f1f5f9;">
+            <div class="py-5">
+              はい、対応可能です。東京都内はもちろん、神奈川県、埼玉県、千葉県などの近郊エリアへの駆けつけ対応が可能です。また、クラウド環境の設定やリモートメンテナンスのみで解決できるお悩みであれば、全国どちらからでもサポートいたします。
+            </div>
+          </div>
+        </div>
+
+        <!-- FAQ 4 -->
+        <div class="reveal reveal-delay-3 rounded-xl overflow-hidden" style="border: 1px solid #e2e8f0;">
+          <button class="faq-toggle w-full flex justify-between items-center px-6 py-5 text-left hover:bg-slate-50 transition-colors" aria-expanded="false">
+            <span class="font-display font-bold text-slate-900 text-base pr-4">Q. 個人事業主や開店したての店舗でも頼めますか？</span>
+            <i data-lucide="chevron-down" class="faq-icon w-5 h-5 text-slate-400 flex-shrink-0 transition-transform duration-300" aria-hidden="true"></i>
+          </button>
+          <div class="faq-content px-6 text-slate-600 text-sm sm:text-base leading-relaxed" style="border-top: 1px solid #f1f5f9;">
+            <div class="py-5">
+              大歓迎です。新規開業に伴う店舗用Wi-Fiの設置、レジ用ネットワーク構築、セキュリティ設定、PC・プリンターなどの初期設定など、スタートアップ時における最低限必要なIT環境整備をピンポイントでお安く提供させていただきます。
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       CONTACT SECTION
+  ============================================================ -->
+  <section id="contact" class="py-20 md:py-28 relative overflow-hidden" style="background: #020617;">
+
+    <!-- Background texture -->
+    <div class="absolute inset-0 dot-grid opacity-100" aria-hidden="true"></div>
+
+    <!-- Glow orbs -->
+    <div class="absolute top-1/4 left-1/4 w-[400px] h-[400px] opacity-15 pointer-events-none" style="background: radial-gradient(circle, rgba(6,182,212,0.6) 0%, transparent 70%); filter: blur(60px);" aria-hidden="true"></div>
+    <div class="absolute bottom-1/4 right-1/4 w-[400px] h-[400px] opacity-10 pointer-events-none" style="background: radial-gradient(circle, rgba(16,185,129,0.5) 0%, transparent 70%); filter: blur(60px);" aria-hidden="true"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+
+      <!-- Section header -->
+      <div class="max-w-3xl mx-auto text-center mb-14 reveal">
+        <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium text-emerald-400 mb-5" style="background: rgba(16,185,129,0.1); border: 1px solid rgba(16,185,129,0.25);">
+          <span>まずは現状の悩みをお聞かせください</span>
+        </div>
+        <h2 class="text-3xl sm:text-4xl md:text-5xl font-display font-black text-white tracking-tight">無料ご相談・お問い合わせ</h2>
+        <p class="mt-5 text-slate-300 text-base sm:text-lg leading-relaxed font-light">
+          「オフィスのWi-Fiが遅い」「セキュリティが心配」「誰に聞いていいかわからない」など、<br>どんな小さな疑問でも誠実に対応させていただきます。お気軽なルートからご連絡ください。
+        </p>
+      </div>
+
+      <!-- Contact methods grid 
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto">
+
+        -- Phone --
+        <div class="contact-card reveal rounded-2xl p-8 relative overflow-hidden" style="background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08);">
+          <div class="absolute -right-6 -bottom-6 opacity-[0.06] pointer-events-none" aria-hidden="true">
+            <i data-lucide="phone" class="w-36 h-36 text-cyan-400"></i>
+          </div>
+          <div class="relative z-10 space-y-6">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-full flex items-center justify-center" style="background: rgba(34,211,238,0.1);">
+                <i data-lucide="phone" class="w-5 h-5 text-cyan-400" aria-hidden="true"></i>
+              </div>
+              <span class="text-sm font-display font-bold tracking-wider text-cyan-400">お電話でのお問い合わせ</span>
+            </div>
+            <div>
+              <p class="text-[11px] text-slate-500 mb-2">受付時間 9:00〜18:00（土日祝可）</p>
+              <a href="tel:03-xxxx-xxxx" class="text-3xl sm:text-4xl font-display font-black text-white hover:text-cyan-400 transition-colors block tracking-wider">
+                03-XXXX-XXXX
+              </a>
+            </div>
+            <p class="text-xs text-slate-500 leading-relaxed">
+              「ホームページを見た」とお伝えいただけるとスムーズです。現場作業中の場合は折り返しご連絡差し上げます。
+            </p>
+          </div>
+        </div>
+
+        -- Email --
+        <div class="contact-card reveal reveal-delay-2 rounded-2xl p-8 relative overflow-hidden" style="background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08);">
+          <div class="absolute -right-6 -bottom-6 opacity-[0.06] pointer-events-none" aria-hidden="true">
+            <i data-lucide="mail" class="w-36 h-36 text-emerald-400"></i>
+          </div>
+          <div class="relative z-10 space-y-6">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-full flex items-center justify-center" style="background: rgba(52,211,153,0.1);">
+                <i data-lucide="mail" class="w-5 h-5 text-emerald-400" aria-hidden="true"></i>
+              </div>
+              <span class="text-sm font-display font-bold tracking-wider text-emerald-400">メールでのお問い合わせ</span>
+            </div>
+            <div>
+              <p class="text-[11px] text-slate-500 mb-2">24時間365日受付（原則24時間以内に返信）</p>
+              <a href="mailto:info@penta-infra.example.com" class="text-xl sm:text-2xl font-display font-bold text-white hover:text-emerald-400 transition-colors block break-all">
+                info@penta-infra.example.com
+              </a>
+            </div>
+            <p class="text-xs text-slate-500 leading-relaxed">
+              メール本文に「お名前・会社名・お困りごと内容（例：Wi-Fiの調子が悪い）」をご記入ください。
+            </p>
+          </div>
+        </div>
+
+      </div>
+      -->
+
+      <!-- Commitment note -->
+      <div class="reveal mt-10 flex items-center justify-center gap-2.5 text-slate-400 text-xs sm:text-sm">
+        <i data-lucide="shield-check" class="w-5 h-5 text-emerald-400 flex-shrink-0" aria-hidden="true"></i>
+        <span>強引な営業や不要な有料サポートへの勧誘などは一切行いませんのでご安心ください。</span>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       OVERVIEW SECTION
+  ============================================================ -->
+  <section id="overview" class="py-20 md:py-28 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <!-- Section header -->
+      <div class="max-w-2xl mx-auto text-center mb-14 reveal">
+        <span class="inline-block font-display font-bold text-xs tracking-[0.2em] uppercase text-cyan-600 mb-3">Overview</span>
+        <h2 class="text-3xl sm:text-4xl font-display font-black text-slate-900 tracking-tight">事業概要</h2>
+        <div class="w-10 h-1 mx-auto mt-5 rounded-full" style="background: linear-gradient(90deg, #06b6d4, #10b981);" aria-hidden="true"></div>
+      </div>
+
+      <div class="max-w-4xl mx-auto reveal">
+        <div class="rounded-2xl overflow-hidden" style="border: 1px solid #e2e8f0; box-shadow: 0 4px 24px rgba(0,0,0,0.06);">
+          <dl>
+
+            <div class="overview-row grid grid-cols-1 md:grid-cols-4 gap-4 px-8 py-6 transition-colors" style="border-bottom: 1px solid #f1f5f9;">
+              <dt class="text-sm font-display font-bold text-slate-500 md:pt-0.5">屋号</dt>
+              <dd class="text-sm sm:text-base text-slate-900 font-bold md:col-span-3">Pentaインフラサービス</dd>
+            </div>
+
+            <div class="overview-row grid grid-cols-1 md:grid-cols-4 gap-4 px-8 py-6 transition-colors" style="border-bottom: 1px solid #f1f5f9;">
+              <dt class="text-sm font-display font-bold text-slate-500 md:pt-0.5">事業内容</dt>
+              <dd class="text-sm sm:text-base text-slate-700 md:col-span-3 space-y-3">
+                <p class="font-display font-bold text-slate-900">IT事業・情報システム支援事業</p>
+                <ul class="space-y-1.5 text-xs sm:text-sm text-slate-500">
+                  <li class="flex items-start gap-2"><span class="text-cyan-500 mt-0.5 flex-shrink-0">▸</span>社内ネットワーク（LAN、Wi-Fi、VPN）の設計・構築・保守</li>
+                  <li class="flex items-start gap-2"><span class="text-cyan-500 mt-0.5 flex-shrink-0">▸</span>サーバー（NAS、ファイルサーバー、Active Directory等）構築・運用</li>
+                  <li class="flex items-start gap-2"><span class="text-cyan-500 mt-0.5 flex-shrink-0">▸</span>情報セキュリティ診断、UTM導入などの防犯・保護対策</li>
+                  <li class="flex items-start gap-2"><span class="text-cyan-500 mt-0.5 flex-shrink-0">▸</span>PCヘルプデスクおよびIT資産のリモート/訪問管理代行</li>
+                  <li class="flex items-start gap-2"><span class="text-cyan-500 mt-0.5 flex-shrink-0">▸</span>Microsoft 365 / Google Workspace等のクラウド導入推進</li>
+                </ul>
+              </dd>
+            </div>
+
+            <div class="overview-row grid grid-cols-1 md:grid-cols-4 gap-4 px-8 py-6 transition-colors" style="border-bottom: 1px solid #f1f5f9;">
+              <dt class="text-sm font-display font-bold text-slate-500 md:pt-0.5">代表者</dt>
+              <dd class="text-sm sm:text-base text-slate-900 font-bold md:col-span-3">宮入 寛</dd>
+            </div>
+
+            <div class="overview-row grid grid-cols-1 md:grid-cols-4 gap-4 px-8 py-6 transition-colors" style="border-bottom: 1px solid #f1f5f9;">
+              <dt class="text-sm font-display font-bold text-slate-500 md:pt-0.5">所在地</dt>
+              <dd class="text-sm sm:text-base text-slate-700 md:col-span-3">
+                <span class="font-display text-xs text-slate-400 block mb-1">〒182-0036</span>
+                東京都調布市飛田給2-8-10
+              </dd>
+            </div>
+
+            <div class="overview-row grid grid-cols-1 md:grid-cols-4 gap-4 px-8 py-6 transition-colors">
+              <dt class="text-sm font-display font-bold text-slate-500 md:pt-0.5">対応地域</dt>
+              <dd class="text-sm sm:text-base text-slate-700 md:col-span-3">
+                東京都内を中心に、関東近郊（神奈川・埼玉・千葉）まで幅広く対応可能です。
+                <span class="block mt-1.5 text-xs text-slate-400">※リモート（遠隔）サポートは全国展開にて対応いたします。</span>
+              </dd>
+            </div>
+
+          </dl>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       FOOTER
+  ============================================================ -->
+  <footer style="background: #020617; border-top: 1px solid rgba(255,255,255,0.06);">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16">
+      <div class="flex flex-col md:flex-row justify-between items-center gap-8">
+
+        <!-- Brand -->
+        <div class="space-y-4 text-center md:text-left">
+          <div class="flex items-center justify-center md:justify-start gap-3">
+            <div class="w-8 h-8 rounded-lg flex items-center justify-center" style="background: linear-gradient(135deg, #06b6d4 0%, #10b981 100%);">
+              <svg class="w-4 h-4 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                <path d="M12 2L2 9.5l3.5 11.5h13L22 9.5z"/>
+              </svg>
+            </div>
+            <span class="text-white font-display font-black text-xl tracking-wide">Pentaインフラサービス</span>
+          </div>
+          <p class="text-slate-500 text-xs sm:text-sm max-w-s">
+            ITの力でお客様の安心と成長を支え続けるビジネスパートナーとして。
+          </p>
+        </div>
+
+        <!-- Navigation links -->
+        <nav class="flex flex-wrap justify-center gap-6 text-sm text-slate-500" aria-label="フッターナビゲーション">
+          <a href="#about" class="hover:text-white transition-colors">Pentaについて</a>
+          <a href="#services" class="hover:text-white transition-colors">サービス内容</a>
+          <a href="#strengths" class="hover:text-white transition-colors">5つの強み</a>
+          <a href="#overview" class="hover:text-white transition-colors">事業概要</a>
+          <a href="#contact" class="hover:text-cyan-400 transition-colors font-bold text-cyan-500">お問い合わせ</a>
+        </nav>
+
+      </div>
+
+      <!-- Bottom bar -->
+      <div class="mt-12 pt-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-slate-600" style="border-top: 1px solid rgba(255,255,255,0.06);">
+        <p>&copy; 2026 Penta Infrastructure Service. All rights reserved.</p>
+        <p class="font-display">Office: 2-8-10 Tobitakyu, Chofu, Tokyo</p>
+      </div>
+    </div>
+  </footer>
+
+
+  <!-- ============================================================
+       JAVASCRIPT
+  ============================================================ -->
+  <script>
+    // Initialize Lucide Icons
+    lucide.createIcons();
+
+    // ---- Header scroll state ----
+    const header = document.getElementById('site-header');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 40) {
+        header.classList.add('scrolled');
+      } else {
+        header.classList.remove('scrolled');
+      }
+    }, { passive: true });
+
+    // ---- Mobile Navigation Toggle ----
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const menuIconOpen = document.getElementById('menu-icon-open');
+    const menuIconClose = document.getElementById('menu-icon-close');
+
+    mobileMenuBtn.addEventListener('click', () => {
+      const isOpen = mobileMenu.classList.contains('open');
+      if (isOpen) {
+        mobileMenu.classList.remove('open');
+        menuIconOpen.classList.remove('hidden');
+        menuIconClose.classList.add('hidden');
+        mobileMenuBtn.setAttribute('aria-expanded', 'false');
+      } else {
+        mobileMenu.classList.add('open');
+        menuIconOpen.classList.add('hidden');
+        menuIconClose.classList.remove('hidden');
+        mobileMenuBtn.setAttribute('aria-expanded', 'true');
+      }
+    });
+
+    // Close mobile menu on link click
+    document.querySelectorAll('.mobile-nav-link').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.remove('open');
+        menuIconOpen.classList.remove('hidden');
+        menuIconClose.classList.add('hidden');
+        mobileMenuBtn.setAttribute('aria-expanded', 'false');
+      });
+    });
+
+    // ---- FAQ Accordion ----
+    document.querySelectorAll('.faq-toggle').forEach(toggle => {
+      toggle.addEventListener('click', () => {
+        const content = toggle.nextElementSibling;
+        const icon = toggle.querySelector('.faq-icon');
+        const isOpen = content.classList.contains('open');
+
+        // Close all
+        document.querySelectorAll('.faq-content').forEach(c => c.classList.remove('open'));
+        document.querySelectorAll('.faq-icon').forEach(i => i.classList.remove('rotate-180'));
+        document.querySelectorAll('.faq-toggle').forEach(t => t.setAttribute('aria-expanded', 'false'));
+
+        // Open clicked (if was closed)
+        if (!isOpen) {
+          content.classList.add('open');
+          icon.classList.add('rotate-180');
+          toggle.setAttribute('aria-expanded', 'true');
+        }
+      });
+    });
+
+    // ---- Scroll-reveal animation ----
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, {
+      threshold: 0.1,
+      rootMargin: '0px 0px -40px 0px'
+    });
+
+    document.querySelectorAll('.reveal').forEach(el => {
+      revealObserver.observe(el);
+    });
+  </script>
+
+</body>
+</html>
